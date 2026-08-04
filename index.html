@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BatumiJobs.ge — ვაკანსიები ბათუმში. იპოვე სამსახური ან განათავსე ვაკანსია მარტივად." />
+  <title>BatumiJobs.ge — ვაკანსიები ბათუმში</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#top" aria-label="BatumiJobs.ge მთავარი გვერდი">
+        <span class="logo-mark">BJ</span>
+        <span>BatumiJobs<span>.ge</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="მენიუს გახსნა">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#jobs">ვაკანსიები</a>
+        <a href="#categories">კატეგორიები</a>
+        <a href="#how">როგორ მუშაობს</a>
+        <a href="#employers">დამსაქმებლებისთვის</a>
+        <button class="btn btn-primary" data-open-modal>ვაკანსიის დამატება</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">ბათუმის ადგილობრივი ვაკანსიების პლატფორმა</span>
+          <h1>იპოვე შენი შემდეგი სამსახური <span>ბათუმში</span></h1>
+          <p>სწრაფად მოძებნე ადგილობრივი ვაკანსიები სასტუმროებში, რესტორნებში, ოფისებში, გაყიდვებში და სხვა სფეროებში.</p>
+          <form class="search-panel" id="searchForm">
+            <label>
+              <span>🔎</span>
+              <input id="keywordInput" type="search" placeholder="თანამდებობა ან კომპანია" />
+            </label>
+            <label>
+              <span>📍</span>
+              <select id="locationInput">
+                <option value="">ყველა მდებარეობა</option>
+                <option>ბათუმი</option>
+                <option>ქობულეთი</option>
+                <option>ხელვაჩაური</option>
+                <option>დისტანციური</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit">ძებნა</button>
+          </form>
+          <div class="popular-tags">
+            <strong>პოპულარული:</strong>
+            <button data-tag="ბარმენი">ბარმენი</button>
+            <button data-tag="ადმინისტრატორი">ადმინისტრატორი</button>
+            <button data-tag="გაყიდვები">გაყიდვები</button>
+            <button data-tag="მძღოლი">მძღოლი</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="floating-card card-one">
+            <span class="icon">🏨</span>
+            <div><strong>Front Desk Agent</strong><small>Courtyard Batumi</small></div>
+            <b>₾1,800</b>
+          </div>
+          <div class="floating-card card-two">
+            <span class="icon">🍽️</span>
+            <div><strong>რესტორნის მენეჯერი</strong><small>Old Boulevard</small></div>
+            <b>₾2,400</b>
+          </div>
+          <div class="stats-card">
+            <span>ახალი პლატფორმა ბათუმისთვის</span>
+            <strong>ვაკანსიები ერთ სივრცეში</strong>
+            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div><strong>ბათუმი</strong><span>ადგილობრივი ვაკანსიები</span></div>
+        <div><strong>მარტივი</strong><span>ვაკანსიის გაგზავნა</span></div>
+        <div><strong>პირდაპირი</strong><span>კავშირი კანდიდატებთან</span></div>
+        <div><strong>100%</strong><span>აჭარაზე ფოკუსი</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">კატეგორიები</span><h2>მოძებნე სფეროს მიხედვით</h2></div>
+          <a href="#jobs">ყველა ვაკანსია →</a>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="jobs">
+      <div class="container">
+        <div class="section-head jobs-head">
+          <div><span class="eyebrow">ახალი შესაძლებლობები</span><h2>უახლესი ვაკანსიები</h2></div>
+          <div class="job-controls">
+            <select id="typeFilter">
+              <option value="">ყველა ტიპი</option>
+              <option>სრული განაკვეთი</option>
+              <option>ნახევარი განაკვეთი</option>
+              <option>სტაჟირება</option>
+              <option>დისტანციური</option>
+            </select>
+            <select id="sortFilter">
+              <option value="newest">უახლესი</option>
+              <option value="salary-high">მაღალი ხელფასი</option>
+              <option value="salary-low">დაბალი ხელფასი</option>
+            </select>
+          </div>
+        </div>
+        <div class="job-layout">
+          <div class="job-list" id="jobList"></div>
+          <aside class="sidebar-card">
+            <span class="sidebar-icon">💼</span>
+            <h3>ეძებთ თანამშრომელს?</h3>
+            <p>განათავსეთ ვაკანსია და მიიღეთ კანდიდატები პირდაპირ ბათუმიდან.</p>
+            <ul>
+              <li>✓ მარტივი გამოქვეყნება</li>
+              <li>✓ ადგილობრივი აუდიტორია</li>
+              <li>✓ სწრაფი გამოხმაურება</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-modal>ვაკანსიის დამატება</button>
+          </aside>
+        </div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>🔍</span>
+          <h3>ვაკანსია ვერ მოიძებნა</h3>
+          <p>სცადეთ სხვა საძიებო სიტყვა ან ფილტრი.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="center-head"><span class="eyebrow">მარტივი პროცესი</span><h2>როგორ მუშაობს BatumiJobs.ge</h2></div>
+        <div class="steps-grid">
+          <article><span>01</span><div class="step-icon">🔎</div><h3>მოძებნე ვაკანსია</h3><p>გამოიყენე ძებნა და ფილტრები შენთვის შესაფერისი პოზიციის საპოვნელად.</p></article>
+          <article><span>02</span><div class="step-icon">📄</div><h3>ნახე დეტალები</h3><p>გაეცანი მოთხოვნებს, სამუშაო გრაფიკს, ანაზღაურებას და კომპანიის ინფორმაციას.</p></article>
+          <article><span>03</span><div class="step-icon">🚀</div><h3>გააგზავნე განაცხადი</h3><p>დაუკავშირდი დამსაქმებელს ტელეფონით, ელფოსტით ან განაცხადის ფორმით.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="employer-cta" id="employers">
+      <div class="container cta-grid">
+        <div><span class="eyebrow light">დამსაქმებლებისთვის</span><h2>იპოვეთ საუკეთესო თანამშრომელი ბათუმში</h2><p>მიაწვდინეთ თქვენი ვაკანსია ბათუმისა და აჭარის ადგილობრივ სამუშაოს მაძიებლებს.</p></div>
+        <div class="cta-actions"><button class="btn btn-white" data-open-modal>ვაკანსიის განთავსება</button><a class="btn btn-outline-white" href="mailto:info@batumijobs.ge">დაგვიკავშირდით</a></div>
+      </div>
+    </section>
+
+    <section class="section newsletter">
+      <div class="container newsletter-card">
+        <div><span>📬</span><div><h3>მიიღე ახალი ვაკანსიები ელფოსტაზე</h3><p>კვირაში ერთხელ გამოგიგზავნით საუკეთესო ახალ პოზიციებს.</p></div></div>
+        <form id="newsletterForm" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="newsletter">
+          <p class="hidden-field"><label>არ შეავსოთ: <input name="bot-field"></label></p><input type="email" name="email" placeholder="თქვენი ელფოსტა" required><button class="btn btn-primary">გამოწერა</button></form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="logo footer-logo" href="#top"><span class="logo-mark">BJ</span><span>BatumiJobs<span>.ge</span></span></a><p>ვაკანსიები ბათუმში — სამსახურის პოვნა მარტივად.</p></div>
+      <div><h4>მაძიებლებისთვის</h4><a href="#jobs">ვაკანსიები</a><a href="#categories">კატეგორიები</a><a href="#how">როგორ მუშაობს</a></div>
+      <div><h4>დამსაქმებლებისთვის</h4><button data-open-modal>ვაკანსიის დამატება</button><a href="mailto:info@batumijobs.ge">რეკლამა</a><a href="mailto:info@batumijobs.ge">დახმარება</a></div>
+      <div><h4>კონტაქტი</h4><a href="mailto:info@batumijobs.ge">info@batumijobs.ge</a><a href="tel:+995555123456">+995 555 12 34 56</a><span>ბათუმი, საქართველო</span></div>
+    </div>
+    <div class="container copyright">© 2026 BatumiJobs.ge. ყველა უფლება დაცულია.</div>
+  </footer>
+
+  <div class="modal" id="jobModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close-modal aria-label="დახურვა">×</button>
+      <span class="eyebrow">დამსაქმებლებისთვის</span>
+      <h2 id="modalTitle">ვაკანსიის დამატება</h2>
+      <p>შეავსეთ ფორმა. ფორმა გაიგზავნება საიტის ადმინისტრატორთან და გამოქვეყნდება შემოწმების შემდეგ.</p>
+      <form id="jobForm" name="job-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="job-form">
+        <input type="hidden" name="form-name" value="job-submission">
+        <p class="hidden-field"><label>არ შეავსოთ: <input name="bot-field"></label></p>
+        <label>კომპანიის სახელი<input name="company" required placeholder="მაგ: Hotel Batumi"></label>
+        <label>პოზიციის დასახელება<input name="title" required placeholder="მაგ: ადმინისტრატორი"></label>
+        <div class="form-row">
+          <label>კატეგორია<select name="category" required><option>სასტუმროები</option><option>რესტორნები</option><option>გაყიდვები</option><option>ოფისი</option><option>ტრანსპორტი</option><option>ტექნოლოგიები</option></select></label>
+          <label>სამუშაო ტიპი<select name="type" required><option>სრული განაკვეთი</option><option>ნახევარი განაკვეთი</option><option>სტაჟირება</option><option>დისტანციური</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>მდებარეობა<input name="location" required value="ბათუმი"></label>
+          <label>ხელფასი ₾<input name="salary" type="number" min="0" placeholder="1800"></label>
+        </div>
+        <label>მოკლე აღწერა<textarea name="description" required placeholder="აღწერეთ პოზიცია და მოთხოვნები"></textarea></label>
+        <label>საკონტაქტო ელფოსტა<input name="email" type="email" required placeholder="hr@company.ge"></label>
+        <button class="btn btn-primary btn-block" type="submit">ვაკანსიის გაგზავნა</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="applyModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-apply></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+      <button class="modal-close" data-close-apply aria-label="დახურვა">×</button>
+      <span class="eyebrow">კანდიდატებისთვის</span>
+      <h2 id="applyTitle">განაცხადის გაგზავნა</h2>
+      <p id="applyJobName">შეავსეთ მონაცემები და დამსაქმებელი დაგიკავშირდებათ.</p>
+      <form id="applyForm" name="job-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="job-form">
+        <input type="hidden" name="form-name" value="job-application">
+        <input type="hidden" name="job" id="applyJobInput">
+        <p class="hidden-field"><label>არ შეავსოთ: <input name="bot-field"></label></p>
+        <label>სახელი და გვარი<input name="name" required placeholder="თქვენი სახელი"></label>
+        <div class="form-row">
+          <label>ტელეფონი<input name="phone" type="tel" required placeholder="+995 5XX XX XX XX"></label>
+          <label>ელფოსტა<input name="email" type="email" required placeholder="name@email.com"></label>
+        </div>
+        <label>მოკლე შეტყობინება<textarea name="message" placeholder="მოკლედ მოგვიყევით თქვენი გამოცდილების შესახებ"></textarea></label>
+        <label>CV-ის ბმული<input name="cv_link" type="url" placeholder="Google Drive ან LinkedIn ბმული"></label>
+        <button class="btn btn-primary btn-block" type="submit">განაცხადის გაგზავნა</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
